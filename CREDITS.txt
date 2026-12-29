@@ -1,0 +1,51 @@
+МЁРТВЫЙ ЗВОН II   /   DEAD CHIME II
+Три главы    •    Версия 2.2
+
+В игре используются авторские модели рыцаря, двуручника и дробовика,
+Морока, Измора, Хищника гнезда и трёх утопленников. Геометрия перенесена
+из мастерской в двоичные потоки Unity с позами и деформациями. Игра добавляет
+кинематику рук и ног, инерцию ткани, реакции на удары и контакт с окружением.
+
+ТЕХНОЛОГИИ
+
+Движок Unity 6000.7.1f1. Платформа Windows x64, Direct3D 11.
+Модели, система боя, поведение врагов, шейдеры, интерфейс, интеграция и
+сборка разработаны в Codex. Музыка, шумы собора и звуковые эффекты созданы
+с помощью OpenAI Sound. В игре используются обработанные и сведённые фрагменты.
+
+МАТЕРИАЛЫ ПОВЕРХНОСТЕЙ
+
+Poly Haven, CC0
+https://polyhaven.com/license
+
+https://polyhaven.com/a/monastery_stone_floor
+https://polyhaven.com/a/church_bricks_03
+https://polyhaven.com/a/marble_rock_01
+https://polyhaven.com/a/medieval_blocks_03
+https://polyhaven.com/a/metal_plate
+https://polyhaven.com/a/rusty_metal_04
+https://polyhaven.com/a/brown_leather
+https://polyhaven.com/a/quatrefoil_jacquard_fabric
+https://polyhaven.com/a/brown_mud_rocks_01
+https://polyhaven.com/a/medieval_wood
+https://polyhaven.com/a/castle_brick_07
+https://polyhaven.com/a/bark_brown_02
+
+ШРИФТЫ
+
+Golos Text. Copyright 2019 The Golos Text Project Authors.
+https://github.com/googlefonts/golos-text
+Cormorant Garamond. Copyright 2015 the Cormorant Project Authors.
+https://github.com/CatharsisFonts/Cormorant
+Источник начертаний — Google Fonts. Для интерфейса подготовлен атлас символов.
+Полные тексты SIL Open Font License 1.1 лежат рядом в папке Licenses.
+
+Экспортёр геометрии использует Three.js. Лицензия MIT приведена в Licenses/Three.txt.
+
+СГЛАЖИВАНИЕ
+В сборке используются UnityEngine.NVIDIA, NVUnityPlugin и NVIDIA DLSS
+из поставки Windows Player Unity 6000.7.1f1. NVIDIA и DLSS — товарные знаки
+NVIDIA Corporation. Для остальных видеокарт реализован собственный метод TAA.
+
+
+
