@@ -22,7 +22,7 @@ public static class Chapter
     public static string NextEnemy=>Names[Number%15];
     public static bool Cleared(int stage,int cycle)=>(Crowns&(1<<(cycle*3+stage-1)))!=0;
     public static void Choose(int cycle){Variant=Clamp(cycle,0,Cycles-1);}
-    const string CrownKey="DeadChime.XR.Crowns.1";
+    static string CrownKey=>Chime.VrActive?"DeadChime.XR.Crowns.1":"DeadChime.PC.Crowns.1";
     public static string Place=>Level==1?"Затопленный собор":Level==2?"Ледяной склеп":"Гнездо";
     public static string WeakPoint=>Level==1?"колокол":Level==2?"кристалл":"ядро";
     public static void Initialize(){
@@ -30,7 +30,7 @@ public static class Chapter
         ready=true;
         open=Chime.test?Clamp(int.TryParse(Chime.Arg("unlocked"),out var m)?m:3,1,3):Clamp(PlayerPrefs.GetInt(SaveKey,1),1,3);
         Crowns=Chime.test?0:PlayerPrefs.GetInt(CrownKey,0);
-        if(Chime.VrActive&&(!Chime.test||Chime.Arg("unlocked")==""))open=3;
+        if(!Chime.test||Chime.Arg("unlocked")=="")open=3;
         Level=1;
         if(Chime.test&&int.TryParse(Chime.Arg("variant"),out int chosen))Choose(chosen);
         if(Chime.test&&int.TryParse(Chime.Arg("level"),out int n))Level=Clamp(n,1,3);
@@ -40,7 +40,7 @@ public static class Chapter
         AutoPlay=play;
     }
     public static void Win(){
-        if(Chime.VrActive){
+        {
             Crowns|=1<<(Number-1);
             if(!Chime.test)PlayerPrefs.SetInt(CrownKey,Crowns);
         }

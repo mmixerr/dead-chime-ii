@@ -14,7 +14,7 @@ public sealed partial class Chime:MonoBehaviour
     {
         probe=Arg("probe");
         test=!string.IsNullOrEmpty(probe);
-        VrActive=Arg("desktop")!="1"&&(!test||Arg("vrtest")!=""||Arg("vrnative")=="1");
+        VrActive=!Application.dataPath.EndsWith("/DeadChimePC_Data",System.StringComparison.OrdinalIgnoreCase)&&Arg("desktop")!="1"&&(!test||Arg("vrtest")!=""||Arg("vrnative")=="1");
         traceCuts=test&&Arg("tracecuts")=="1";
         liveWindow=test&&Arg("live")=="1";
         Application.runInBackground=test||VrActive;

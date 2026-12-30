@@ -73,7 +73,7 @@ public sealed partial class Chime
         mode=Mode.Play;elapsed=0;starts=true;
         if(VrActive)VrEnterArena();
         CursorMode(true);Cue(Sound.Open,Me);
-        if(hints)Say(Chapter.Level==1?"Морок ждёт у алтаря":Chapter.Level==2?"Измор поднимается из ледяного склепа":"Хищник пробудился",2.48f);
+        if(hints)Say(Chapter.Variant>0?Chapter.BossName+" ждёт в зале":Chapter.Level==1?"Морок ждёт у алтаря":Chapter.Level==2?"Измор поднимается из ледяного склепа":"Хищник пробудился",2.48f);
         prevHilt=knight.RH;prevTip=knight.Tip;
     }
     void Restart(){
@@ -163,7 +163,7 @@ public sealed partial class Chime
         if(won&&act==Act.Finisher&&h.u==1){finishing=false;Begin(Act.Rest,1);}
         FinalCutTick(dt);
         ArterialTick(dt);
-        if(VrActive&&Chapter.Variant>0)CrownMagicTick(dt);
+        if(Chapter.Variant>0)CrownMagicTick(dt);
         MatterTick(dt);
         SpecialTick(dt);
         if(!VrActive)CameraFollow(real);

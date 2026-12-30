@@ -135,7 +135,7 @@ public sealed partial class Chime
         ui.Label(mapPause?"Esc    Вернуться в бой":"Esc    Назад",c,b+7,22,on?Warm:White,1,0,.5f,.5f);
     }
     void Chapters(){
-        Pane("ВЫБОР ГЛАВЫ");
+        Pane("БОССЫ    /    КРУГ "+(pcCycle+1)+" ИЗ 5");
         float c=ui.W*.5f,y=ui.H*.5f;
         for(int i=0;i<3;i++){
             float x=c+(i-1)*404;
@@ -152,16 +152,16 @@ public sealed partial class Chime
             ui.Medallion(x,y-85,60,i+1,color,tip,life);
             float font=Min(36,326/Max(1,ui.Width(places[i],36,1))*36);
             ui.Label(places[i],x,y+36,font,White,1,1,.5f);
-            ui.Label(bosses[i],x,y+80,21,tip,.96f,0,.5f,.72f);
+            ui.Label(Chapter.Enemy(i+1,pcCycle),x,y+80,21,tip,.96f,0,.5f,.72f);
             ui.Rule(x,y+121,246,on?Gold:Brass);
             ui.fade=1;
             string state=open?on?"Начать бой":"Открыто":i==1?"Победите Морока":"Победите Измора";
             if(on)ui.Halo(x,y+179,165,52,open?color:Ruby,open?.17f:.19f*Clamp01(lockedNote));
-            bool record=open&&chapterRecords[i]!=null;
+            bool record=open&&Chapter.Cleared(i+1,pcCycle);
             ui.Label(state,x,y+(record?170:186),21,open?Warm:on&&lockedNote>0?0xff8968:Sub,1,0,.5f);
-            if(record)ui.Label(chapterRecords[i],x,y+207,18,Sub,1,0,.5f);
+            if(record)ui.Label("Побеждён",x,y+207,18,Sub,1,0,.5f);
         }
-        ui.Label("A / D    Глава      •      Enter    Выбрать",c,y+329,19,Sub,1,0,.5f);
+        ui.Label("A / D    Босс      •      W / S или колесо    Круг      •      Enter    В бой",c,y+329,19,Sub,1,0,.5f);
         Back();
     }
     void Result(){

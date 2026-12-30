@@ -23,9 +23,9 @@ public sealed partial class Chime
     readonly string[] optionText=new string[BackOption];
     static readonly int[] caps={60,90,120,-1};
     Vector2 lastCursor;
-    readonly string[] home={"Начать бой","Как играть","Настройки","Выбор главы","Выйти из игры"};
+    readonly string[] home={"Начать бой","Как играть","Настройки","Выбор босса","Выйти из игры"};
     readonly string[] escape={"Продолжить","Карта","Как играть","Настройки","Начать заново","В главное меню"};
-    readonly string[] outcome={"Повторить бой","Выбор главы","В главное меню"};
+    readonly string[] outcome={"Повторить бой","Выбор босса","В главное меню"};
     readonly string[] victory={"Далее","Повторить бой","В главное меню"};
     static readonly string[] places={"Затопленный собор","Ледяной склеп","Гнездо"};
     static readonly string[] bosses={"Морок","Измор","Хищник гнезда"};
@@ -35,6 +35,7 @@ public sealed partial class Chime
     static readonly int[] lights={0xffe6a3,0xdbf8ff,0xffc472};
     static readonly string[] guideTabs={"Управление","Первые шаги","Морок","Измор","Хищник","Приёмы"};
     float GuideTabWidth=>1180f/guideTabs.Length;
+    int pcCycle;
     int levelIndex=>Clamp(Chapter.Level,1,3)-1;
     int accent=>accents[levelIndex];
     int shine=>lights[levelIndex];
@@ -144,8 +145,8 @@ public sealed partial class Chime
         string weak=Chapter.WeakPoint.ToUpperInvariant();
         coveredText=weak+(levelIndex==2?" ЗАЩИЩЕНО":" ЗАЩИЩЁН");
         openText=weak+(levelIndex==2?" ОТКРЫТО":" ОТКРЫТ");
-        if(levelIndex<2)victory[0]="Далее   —   "+places[levelIndex+1];
-        else victory[0]="Выбор главы";
+        if(!Chapter.Last)victory[0]="Далее   —   "+Chapter.NextEnemy;
+        else victory[0]="Выбор босса";
         if(!VrActive)Preferences(false);
         ReadRecords();
         if(VrActive){VrReadMenu();return;}
@@ -191,7 +192,7 @@ public sealed partial class Chime
         if(page==Page.Options)Preferences(true);
         page=next;selection=0;
         dragSlider=-1;lockedNote=0;hoverGlow=0;
-        if(next==Page.Chapters)selection=Clamp(Chapter.MaxLevel,1,3)-1;
+        if(next==Page.Chapters){selection=levelIndex;pcCycle=Chapter.Variant;}
         if(next==Page.Guide)guideTab=0;
         if(next==Page.Options)for(int i=0;i<BackOption;i++)optionText[i]=Value(i);
     }
@@ -208,8 +209,8 @@ public sealed partial class Chime
         Cue(Sound.UI,Me);
         if(page==Page.Chapters&&selection<3){
             if(selection>=Chapter.MaxLevel){lockedNote=2;return;}
-            if(mode==Mode.Title&&selection==levelIndex){Cover(Page.Home);BeginPlay();}
-            else EnterChapter(selection+1);
+            if(mode==Mode.Title&&selection==levelIndex&&pcCycle==Chapter.Variant){Cover(Page.Home);BeginPlay();}
+            else {Chapter.Choose(pcCycle);EnterChapter(selection+1);}
             return;
         }
         if(page!=Page.Home){
@@ -237,7 +238,7 @@ public sealed partial class Chime
         }else if(Outcome){
             if(selection==2)BackToTitle();
             else if(selection==(won?1:0))EnterChapter(Chapter.Level);
-            else if(won&&Chapter.Level<3&&Chapter.Level<Chapter.MaxLevel)EnterChapter(Chapter.Level+1);
+            else if(won&&!Chapter.Last){int next=Chapter.Number;Chapter.Choose(next/3);EnterChapter(next%3+1);}
             else Cover(Page.Chapters);
         }
     }
@@ -378,6 +379,10 @@ public sealed partial class Chime
         int old=selection;
         if(page==Page.Chapters){
             idx=ChapterAt(mouse.x,mouse.y);
+            if(vertical!=0){
+                pcCycle=(pcCycle+vertical+5)%5;
+                vertical=0;Cue(Sound.UI,Me,.65f);
+            }
             if(dir!=0)selection=(Min(2,selection)+dir+3)%3;
         }
         // Never let tiny pointer movement redirect an explicit key press.

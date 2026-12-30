@@ -81,7 +81,7 @@ public sealed partial class Chime
         float rise=18*(1-show),y=mid+rise;
         ui.Halo(c,y-282,836,262,0x1c0c08,.51f);
         ui.Medallion(c,y-404,42,Chapter.Level,accent,shine,.83f);
-        ui.Label(levelIndex==2?"ПОСЛЕДНИЙ ЗВОН":"ГЛАВА ПРОЙДЕНА",c,y-316,20,Gold,1,0,.5f,4);
+        ui.Label(Chapter.Last?"ПОСЛЕДНИЙ ЗВОН":"ПОБЕДА   /   "+Chapter.Number+" ИЗ 15",c,y-316,20,Gold,1,0,.5f,4);
         float size=Min(75,75*(ui.W*.82f)/Max(1,ui.Width(winTitle,75,1,3.8f)));
         ui.Label(winTitle,c,y-237,size,Edge,1,1,.5f,3.8f,true,true);
         ui.Filigree(c,y-198,932);

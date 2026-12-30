@@ -75,7 +75,10 @@ public static class RiftForge
         Debug.Log("RIFT: "+manager.activeLoaders[0].GetType().FullName+" render="+ox.renderMode+" profiles="+profiles);
     }
     [MenuItem("Chime VR/Build Windows x64")]
-    public static void Build()
+    public static void Build()=>BuildAt("../XRPlayer/DeadChimeVR.exe");
+    [MenuItem("Chime PC/Build third person")]
+    public static void BuildPC()=>BuildAt("../PCPlayer/DeadChimePC.exe");
+    static void BuildAt(string output)
     {
         Configure();
         Emblem.Install();
@@ -89,7 +92,7 @@ public static class RiftForge
         AssetDatabase.SaveAssets();
         var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
             scenes=new[]{main},target=Win,
-            locationPathName="../XRPlayer/DeadChimeVR.exe", options=BuildOptions.None});
+            locationPathName=output, options=BuildOptions.None});
         Debug.Log("RIFT: "+report.summary.result+" errors: "+report.summary.totalErrors);
         if(report.summary.result!=BuildResult.Succeeded)throw new Exception("XR player build failed");
     }
