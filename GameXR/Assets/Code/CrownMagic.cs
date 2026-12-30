@@ -55,7 +55,11 @@ public sealed partial class Chime
             // Spend the cooldown in recovery, after the last scheduled impact.
             // The following Walk supplies extra warning time without extending it.
             if(m.act==Hunt.Walk){
-                if(huntTime>.08f||huntDuration<.7f)return;
+                // A direct ice hit slows for 1.68 s, outlasting recovery and
+                // the first 0.08 s of Walk. Give a thawed target the full warning.
+                // Winter walks can end at 1.08 s, so keep at least 0.50 s clear.
+                float startBy=level==2?Min(1.08f,huntDuration)-.50f:.08f;
+                if(huntTime>startBy||huntDuration<.7f)return;
             }else{
                 float last;
                 if(level==1)

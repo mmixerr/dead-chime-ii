@@ -318,7 +318,7 @@ public sealed partial class Chime
         }
         bool cross(float value)=>lastU<value&&a>=value;
         if(act==Act.Throw&&cross(VrActive?.045f:.49f)&&hand)Cast();
-        if(act==Act.Blast&&cross(VrActive?.028f:.182f))Shoot();
+        if(act==Act.Blast&&cross(VrActive?VrShotRelease:.182f))Shoot();
         if((sweep||act==Act.Crush||act==Act.Finisher)&&cross(.277f))Cue(Sound.Cut,knight.RH,act==Act.Crush?1.23f:1f);
         if(act==Act.Reap&&cross(.467f))Cue(Sound.Whoosh,knight.Tip,.76f);
         if(act==Act.Wind&&cross(.64f))Cue(Sound.Charge,knight.Tip,.37f);

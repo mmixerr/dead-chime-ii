@@ -87,8 +87,10 @@ public sealed partial class Chime
         glass.SetVector("_VrRight",new Vector4(side.x,side.y,side.z,Vector3.Dot(side,offset)));
         glass.SetVector("_VrUp",new Vector4(up.x,up.y,up.z,Vector3.Dot(up,offset)));
         glass.SetVector("_VrNormal",new Vector4(norm.x,norm.y,norm.z,-Vector3.Dot(norm,offset)));
-        float blackout=Max(vrFinishFade,Max(vrOcclusion,S(0,.27f,vrFadeIn)));
-        if(vrLost||vrSuspended)blackout=.85f;
-        glass.SetVector("_VrParams",new Vector4(1f/width,vrVignette,blackout,play?1:.73f));
+        // Obstruct the world without hiding pause or victory controls.
+        float blackout=Max(vrFinishFade,Max(play?vrOcclusion:0,S(0,.27f,vrFadeIn)));
+        if(vrLost||vrSuspended)blackout=0;
+        float worldLight=vrLost||vrSuspended?0:play?1:.73f*(1-Clamp01(vrOcclusion));
+        glass.SetVector("_VrParams",new Vector4(1f/width,vrVignette,blackout,worldLight));
     }
 }

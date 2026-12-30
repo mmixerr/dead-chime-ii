@@ -18,7 +18,16 @@ public sealed partial class Chime
     float vrFirstWaveAt=-1f;
     bool vrWaveBehind;
     void VrWaveSignal(float c){
-        if(!hints||waveId!=1||raisedCount<1)return;
+        if(!hints)return;
+        string warning=null;
+        if(frozen>0)warning="B    Разбить лёд рывком";
+        else if(Chapter.Level==1&&m.act==Hunt.Sky&&m.high>.48f)warning="Левый курок    Стреляйте по крылу";
+        else if(m.act==Hunt.Wrath)warning=Chapter.Level==2?"Фаза II    Вечная зима":Chapter.Level==3?"Фаза II    Пробуждение гнезда":"Фаза II    Затмение";
+        if(warning!=null){
+            VrInkBand(c,246,344,70,31);
+            VrText(warning,c,258,35,642,Warm);return;
+        }
+        if(waveId!=1||raisedCount<1)return;
         if(vrFirstWaveAt<0){
             if(raisedCount!=1)return;
             vrFirstWaveAt=clock;
@@ -96,7 +105,7 @@ public sealed partial class Chime
     void VrBossStrip(float c){
         VrInkBand(c,110,367,158,58);
         bool ice=Chapter.Level==2;
-        int bright=ice?0x83deff:second?0xff6935:0xec4740;
+        int bright=ice?(second?0xac9dff:0x83deff):second?0xff6935:0xec4740;
         int deep=ice?0x245683:0x770f23;
         float fraction=Clamp01(bhp/Health);
         VrFitBossName();
@@ -112,6 +121,8 @@ public sealed partial class Chime
         bool open=m.open;
         string state=executeReady?"ПОВЕРЖЕН":m.act==Hunt.Stun?"ОГЛУШЁН":open?(openText??VrWeakSpot(true)):(coveredText??VrWeakSpot(false));
         int color=open||executeReady||m.act==Hunt.Stun?Warm:White;
+        if(Chapter.Level==1&&m.act==Hunt.Sky&&m.high>.48f){state="КРЫЛЬЯ ОТКРЫТЫ";color=Warm;open=true;}
+        if(second)VrText("II",c+301,167,34,52,Gold,.5f,1);
         float start=c-.5f*(ui.Width(state,36)+58);
         ui.Sigil(start+22,154,22,Chapter.Level,open?Edge:Gold,open?White:Warm);
         ui.Label(state,start+58,167,36,color);

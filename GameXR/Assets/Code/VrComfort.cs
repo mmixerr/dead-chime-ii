@@ -2,6 +2,7 @@ using UnityEngine;
 
 public sealed partial class Chime
 {
+    const float VrShotRelease=.028f;
     // Full-screen opacity and peripheral strength. No changes to either eye's pose.
     float vrOcclusion, vrVignette;
     bool vrHeadBlocked;
@@ -55,7 +56,7 @@ public sealed partial class Chime
             // Discard pending requests, including a wind-up begun on the safe
             // side. Never retract a released projectile or prevent sword recall.
             shotBuffer = throwBuffer = 0f;
-            if (act == Act.Blast && h.u < .182f)
+            if (act == Act.Blast && h.u < VrShotRelease)
             {
                 fireWait = 0f;
                 Begin(Act.Rest, 1f);
