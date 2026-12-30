@@ -157,6 +157,7 @@ public sealed partial class Chime
         }
         finalPass=new GameObject("Кадр").AddComponent<Resolve>();
         finalPass.Prepare(eye);
+        framePair=test?Arg("fg")=="2":PlayerPrefs.GetInt("PC.FramePair",1)!=0;
         finalPass.drawUI=Display;
         finalPass.Resize(renderScales[scaleIndex]);
         // Chapter.Set carries the request across SceneManager.LoadScene.
@@ -464,7 +465,7 @@ public sealed partial class Chime
             if(clock>=rateTime){
                 rateTime=clock+.38f;
                 int value=RoundToInt(1/Max(.001f,frameTime));
-                if(value!=lastRate){lastRate=value;rateText=value+" FPS";}
+                if(value!=lastRate){lastRate=value;rateText=value+" FPS"+(framePair&&mode==Mode.Play?"  x2":"");}
             }
             ui.Label(rateText,ui.W-27,31,16,White,.87f,0,1);
         }

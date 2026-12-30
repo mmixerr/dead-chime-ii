@@ -97,18 +97,29 @@ public sealed partial class Chime
         if(VrActive)VrQuit();
         if(!test)CursorMode(false);
     }
+    bool framePair;
     void Update(){
         if(!booted||freezeSimulation)return;
         if(VrActive){VrFrame();return;}
         float real=Min(Time.unscaledDeltaTime,.048f);
         if(test&&!liveWindow)real=1/60f;
+        if(!test&&Input.GetKeyDown(KeyCode.F8)){
+            framePair=!framePair;PlayerPrefs.SetInt("PC.FramePair",framePair?1:0);PlayerPrefs.Save();
+            Say(framePair?"Генерация кадров   x2":"Генерация кадров выключена",2);
+        }
         clock+=real;
-        if(crossing){PassArch(real);return;}
+        if(crossing){finalPass.Schedule(false);PassArch(real);return;}
         if(arrival>0)FromArch(real);
         if(CabinetControl(real))return;
         if(ScarInputs(real)){SoundTick(real);return;}
         bool playing=mode==Mode.Play;
         ViewUI(real);
+        bool paired=framePair&&mode==Mode.Play&&!crossing&&!finishing;
+        finalPass.Schedule(paired);
+        if(!test){
+            int limit=paired&&frameCap>0?frameCap*2:frameCap;
+            if(Application.targetFrameRate!=limit)Application.targetFrameRate=limit;
+        }
         if(crossing)return;
         if(!test||liveWindow)finalPass.Resize(renderScales[scaleIndex]);
         SoundTick(real);

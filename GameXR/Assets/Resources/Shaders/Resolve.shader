@@ -31,6 +31,35 @@
    }
    ENDCG
   }
+
+  Pass{
+   Cull Off ZTest Always ZWrite Off
+   CGPROGRAM
+   #pragma target 4.5
+   #pragma fragment midpoint
+   #pragma vertex vert_img
+   #include "UnityCG.cginc"
+   sampler2D _MainTex,_Prior,_Velocity;
+   float2 flow(float2 uv){return tex2Dlod(_Velocity,float4(uv,0,0)).rg*float2(1,-1);}
+   float4 midpoint(v2f_img i):SV_Target{
+     float2 uv=i.uv;
+     float2 v=flow(uv);
+     float2 a=uv-v*.5;
+     float2 v1=flow(a);
+     float2 b=uv-v1*.5;
+     float2 v2=flow(b);
+     float2 mv=dot(v2-v1,v2-v1)<dot(v1-v,v1-v)?v1:v;
+     float2 now=uv-mv*.5,old=uv+mv*.5;
+     float3 n=tex2D(_MainTex,now).rgb;
+     float3 o=tex2D(_Prior,old).rgb;
+     float mismatch=length(n-o);
+     float reject=max(smoothstep(.12,.48,mismatch),smoothstep(.002,.016,length(flow(now)-mv)));
+     float3 c=lerp(o,n,.5+.5*reject);
+     float2 edge=min(min(now,old),1-max(now,old));
+     float safe=smoothstep(0,.003,min(edge.x,edge.y))*(1-smoothstep(.06,.16,length(mv)));
+     return float4(lerp(tex2D(_MainTex,uv).rgb,c,safe),1);
+   }
+   ENDCG
+  }
  }
 }
-

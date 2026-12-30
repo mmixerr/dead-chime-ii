@@ -134,7 +134,7 @@ public sealed partial class Fresco:MonoBehaviour
     }
     public void Diagnostic(){ExportDepth();Chime.Dump(lake,"-lake");Chime.Dump(umbra,"-shadow");}
     void OnDestroy(){
-        FreeNeural();DropHistory();FreeDepth();
+        ReleaseFlow();FreeNeural();DropHistory();FreeDepth();
         if(lake){lake.Release();Destroy(lake);}
         if(umbra){umbra.Release();Destroy(umbra);}
     }

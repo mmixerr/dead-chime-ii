@@ -35,8 +35,9 @@ public sealed partial class Chime:MonoBehaviour
     Fresco fresco;
     Resolve finalPass;
     void Present(){
-        eye.Render();
+        if(finalPass.RenderScene)eye.Render();
         finalPass.output.Render();
+        if(test&&framePair&&finalPass.renders%8==0)Debug.Log($"PAIR originals={finalPass.originals} generated={finalPass.generated}");
     }
     partial void Setup();
     bool booted;

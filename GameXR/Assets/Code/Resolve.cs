@@ -1,9 +1,9 @@
-﻿using UnityEngine;
+using UnityEngine;
 using static UnityEngine.Mathf;
 
 // A separate presentation pass retains one-to-one pixels for the HUD.
 // The colour render is allowed to exceed the panel's native resolution.
-public sealed class Resolve:MonoBehaviour
+public sealed partial class Resolve:MonoBehaviour
 {
     public Camera output;
     public int renders;
@@ -28,7 +28,7 @@ public sealed class Resolve:MonoBehaviour
         float ratio=Max(1,Min(scale*.01f,Max(1,4096f/w)));
         int sw=RoundToInt(ratio*w),sh=RoundToInt(ratio*h);
         if(supersampled&&supersampled.width==sw&&supersampled.height==sh)return;
-        if(supersampled){scene.targetTexture=null;supersampled.Release();Destroy(supersampled);}
+        DropPair();if(supersampled){scene.targetTexture=null;supersampled.Release();Destroy(supersampled);}
         supersampled=new RenderTexture(sw,sh,24,RenderTextureFormat.ARGB32){
             name="Свод • цвет",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp,
             antiAliasing=1,useMipMap=false
@@ -39,7 +39,7 @@ public sealed class Resolve:MonoBehaviour
     }
     void OnRenderImage(RenderTexture src,RenderTexture dest){
         renders++;
-        Graphics.Blit(supersampled,dest,filter,0);
+        OutputFrame(dest);
         drawUI?.Invoke(dest);
     }
     public void TestImage(){Chime.Dump(supersampled,"-scene");}
@@ -77,7 +77,7 @@ public sealed class Resolve:MonoBehaviour
         }
     }
     void OnDestroy(){
-        if(scene)scene.targetTexture=null;
+        DropPair();if(scene)scene.targetTexture=null;
         if(supersampled){supersampled.Release();Destroy(supersampled);}
     }
 }

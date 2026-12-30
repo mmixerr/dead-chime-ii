@@ -59,10 +59,12 @@ public sealed partial class Fresco
         if(customProjection){eye.ResetProjectionMatrix();customProjection=false;}
     }
     void SubpixelResolve(RenderTexture core,RenderTexture dest){
+        neuralPair=false;
         if(!paintHistory||!current||current.width!=core.width||current.height!=core.height){
             historyValid=false;Graphics.Blit(core,dest,grade,4);return;
         }
-        if(Neural(core,dest))return;
+        if(Neural(core,dest)){if(captureFlow)neuralPair=true;return;}
+        CaptureFrameMotion();
         grade.SetTexture(historyImage,previous);
         grade.SetMatrix(oldFrame,(historyValid?lastProjection:nowProjection)*nowProjection.inverse);
         grade.SetFloat(firstFrame,historyValid?0:1);
